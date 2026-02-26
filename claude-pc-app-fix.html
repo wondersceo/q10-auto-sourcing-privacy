@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude PC 앱 실행 문제 해결 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans KR', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .info {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .danger {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .step-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        code {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+        }
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .last-updated {
+            text-align: right;
+            color: #95a5a6;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e74c3c;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Claude PC 앱 실행 문제 해결 가이드</h1>
+        <p class="subtitle">Claude Desktop App Launch Fix Guide - 앱 용량 비대화 및 실행 불가 문제</p>
+
+        <div class="danger">
+            <strong>증상:</strong> Claude Desktop 앱이 12GB 이상으로 비대해지고, 앱이 실행되지 않거나 매우 느리게 실행됨
+        </div>
+
+        <h2>원인 분석</h2>
+        <p>Claude Desktop은 Electron 기반 앱으로, 다음과 같은 이유로 용량이 비정상적으로 커질 수 있습니다:</p>
+        <table>
+            <tr>
+                <th>원인</th>
+                <th>설명</th>
+                <th>예상 용량</th>
+            </tr>
+            <tr>
+                <td>Chromium 캐시 누적</td>
+                <td>Electron 내장 브라우저의 캐시가 자동 정리되지 않음</td>
+                <td>2~5GB</td>
+            </tr>
+            <tr>
+                <td>대화 데이터 캐싱</td>
+                <td>이미지 포함 긴 대화가 로컬에 저장</td>
+                <td>1~3GB</td>
+            </tr>
+            <tr>
+                <td>업데이트 잔여 파일</td>
+                <td>자동 업데이트 후 이전 버전 파일 미삭제</td>
+                <td>1~4GB</td>
+            </tr>
+            <tr>
+                <td>GPU 캐시</td>
+                <td>렌더링 관련 GPU 캐시 파일</td>
+                <td>0.5~1GB</td>
+            </tr>
+        </table>
+
+        <h2>해결 방법 (Windows)</h2>
+
+        <div class="step-box">
+            <h3><span class="step-number">1</span> Claude 앱 완전 종료</h3>
+            <p>작업 관리자에서 Claude 관련 프로세스를 모두 종료합니다.</p>
+            <ol>
+                <li><code>Ctrl + Shift + Esc</code> 로 작업 관리자 열기</li>
+                <li>"Claude" 검색하여 관련 프로세스 모두 선택</li>
+                <li>"작업 끝내기" 클릭</li>
+            </ol>
+            <div class="warning">
+                <strong>주의:</strong> 시스템 트레이(우측 하단)에도 Claude가 실행 중일 수 있으니 확인하세요.
+            </div>
+        </div>
+
+        <div class="step-box">
+            <h3><span class="step-number">2</span> 캐시 폴더 삭제 (권장 - 데이터 유지)</h3>
+            <p><code>Win + R</code> 키를 눌러 실행 창을 열고, 아래 경로를 하나씩 입력하여 폴더 내 파일을 삭제합니다:</p>
+            <div class="code-block">%APPDATA%\Claude\Cache</div>
+            <div class="code-block">%APPDATA%\Claude\Code Cache</div>
+            <div class="code-block">%APPDATA%\Claude\GPUCache</div>
+            <div class="code-block">%LOCALAPPDATA%\Claude\Cache</div>
+            <div class="info">
+                <strong>참고:</strong> 이 방법은 대화 기록과 설정을 유지하면서 캐시만 삭제합니다. 보통 이것만으로도 5~8GB를 확보할 수 있습니다.
+            </div>
+        </div>
+
+        <div class="step-box">
+            <h3><span class="step-number">3</span> 앱 데이터 전체 초기화 (캐시 삭제로 해결 안 될 때)</h3>
+            <p>캐시 삭제로 해결되지 않으면 앱 데이터를 전체 삭제합니다:</p>
+            <div class="code-block">%APPDATA%\Claude</div>
+            <div class="code-block">%LOCALAPPDATA%\Claude</div>
+            <p>위 경로의 폴더를 통째로 삭제합니다.</p>
+            <div class="warning">
+                <strong>주의:</strong> 이 방법은 로컬에 저장된 대화 기록과 설정이 모두 삭제됩니다. 하지만 Claude 계정에 동기화된 대화는 로그인 후 복구됩니다.
+            </div>
+        </div>
+
+        <div class="step-box">
+            <h3><span class="step-number">4</span> 앱 재설치 (최후의 수단)</h3>
+            <ol>
+                <li>Windows 설정 → 앱 → "Claude" 검색 → 제거</li>
+                <li>3단계의 폴더가 남아있다면 수동 삭제</li>
+                <li>PC 재부팅</li>
+                <li>공식 사이트에서 최신 버전 다운로드 후 재설치</li>
+            </ol>
+            <div class="success">
+                <strong>팁:</strong> 재설치 시 항상 공식 사이트(claude.ai/download)에서 최신 버전을 다운로드하세요.
+            </div>
+        </div>
+
+        <h2>해결 방법 (macOS)</h2>
+
+        <div class="step-box">
+            <h3><span class="step-number">1</span> Claude 앱 완전 종료</h3>
+            <p>Dock에서 Claude 아이콘 우클릭 → 종료, 또는 <code>Cmd + Q</code></p>
+        </div>
+
+        <div class="step-box">
+            <h3><span class="step-number">2</span> 캐시 삭제</h3>
+            <p>터미널을 열고 다음 명령어를 실행합니다:</p>
+            <div class="code-block">rm -rf ~/Library/Caches/com.anthropic.claude/
+rm -rf ~/Library/Application\ Support/Claude/Cache/
+rm -rf ~/Library/Application\ Support/Claude/Code\ Cache/
+rm -rf ~/Library/Application\ Support/Claude/GPUCache/</div>
+        </div>
+
+        <div class="step-box">
+            <h3><span class="step-number">3</span> 전체 초기화 (필요시)</h3>
+            <div class="code-block">rm -rf ~/Library/Application\ Support/Claude/</div>
+        </div>
+
+        <h2>예방 방법</h2>
+        <ul>
+            <li><strong>주기적 캐시 정리:</strong> 월 1회 정도 캐시 폴더를 확인하고 삭제</li>
+            <li><strong>앱 업데이트:</strong> 최신 버전에서는 캐시 관리가 개선되었을 수 있으므로 항상 업데이트</li>
+            <li><strong>긴 대화 정리:</strong> 이미지가 많이 포함된 긴 대화는 주기적으로 정리</li>
+            <li><strong>디스크 모니터링:</strong> Claude 앱 폴더 용량을 주기적으로 확인</li>
+        </ul>
+
+        <h2>빠른 용량 확인 방법</h2>
+        <h3>Windows (PowerShell)</h3>
+        <div class="code-block">Get-ChildItem "$env:APPDATA\Claude" -Recurse | Measure-Object -Property Length -Sum | Select-Object @{Name="Size(GB)";Expression={[math]::Round($_.Sum/1GB,2)}}</div>
+
+        <h3>macOS (터미널)</h3>
+        <div class="code-block">du -sh ~/Library/Application\ Support/Claude/</div>
+
+        <div class="info">
+            <strong>참고:</strong> 정상적인 Claude Desktop 앱 용량은 약 500MB~1.5GB 정도입니다. 이보다 훨씬 크다면 캐시 정리가 필요합니다.
+        </div>
+
+        <p class="last-updated">최종 업데이트: 2026년 2월 26일</p>
+    </div>
+</body>
+</html>
